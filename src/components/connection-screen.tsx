@@ -41,7 +41,7 @@ export function ConnectionScreen({
             </Text>
           </View>
 
-          {!cameraName && (
+          {action && !cameraName && (
             <View style={styles.guide}>
               <Text accessibilityRole="header" style={styles.sectionTitle}>On your camera</Text>
               <Text style={styles.body}>

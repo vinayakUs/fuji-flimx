@@ -9,7 +9,22 @@ Install dependencies with `npm ci`, then build the native app for your phone.
 - With Android Studio installed and USB debugging enabled on your phone, run `npm run android -- --device`.
 - On macOS with Xcode and a signed-in development team, run `npm run ios -- --device`.
 
-After the first build, run `npx expo start --dev-client` for JavaScript changes. Rebuild after changes to native dependencies or the Expo config. Bluetooth requires the native development build on a physical phone.
+### Build for iPhone from Windows or Linux
+
+Expo Build can compile the iOS development build in the cloud. Installing it on a physical iPhone requires a paid Apple Developer account for signing.
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest init
+npx eas-cli@latest device:create
+npx eas-cli@latest build --platform ios --profile development
+```
+
+Follow the prompts to link the Expo project and sign the build. Open the installation link on the registered iPhone and enable Developer Mode if prompted.
+
+### Open the development build
+
+Start Metro with `npx expo start --dev-client`. If the phone is on another network, use `npx expo start --dev-client --tunnel`. Open the installed **Fuji FilmX** app on your phone. Bluetooth pairing requires the native development build. If Fuji FilmX shows a development build required message, rebuild and reinstall the app from this branch.
 
 ## Connect a camera
 
