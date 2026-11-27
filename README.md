@@ -1,56 +1,27 @@
-# Welcome to your Expo app 👋
+# Fuji FilmX
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Fuji FilmX connects a physical Android phone or iPhone to a Fujifilm camera over Bluetooth Low Energy. It scans for Fujifilm advertisements and supports both token-based pairing and firmware that requires encrypted system bonding.
 
-## Get started
+## Run on a phone
 
-1. Install dependencies
+Install dependencies with `npm ci`, then build the native app for your phone.
 
-   ```bash
-   npm install
-   ```
+- With Android Studio installed and USB debugging enabled on your phone, run `npm run android -- --device`.
+- On macOS with Xcode and a signed-in development team, run `npm run ios -- --device`.
 
-2. Start the app
+After the first build, run `npx expo start --dev-client` for JavaScript changes. Rebuild after changes to native dependencies or the Expo config. Bluetooth requires the native development build on a physical phone.
 
-   ```bash
-   npx expo start
-   ```
+## Connect a camera
 
-In the output, you'll find options to open the app in a
+1. Turn on Bluetooth on the phone and camera. On the camera, hold **DISP/BACK** in shooting mode, open **Bluetooth settings**, and select **Pairing**. Some models use **Connection Settings → Bluetooth Settings → Pairing Registration**.
+2. In Fuji FilmX, select **Scan for cameras** and grant the requested permission. On Android 11 or earlier, also turn on Location in system settings for scanning.
+3. Tap your camera. If both devices show a pairing code, check that the codes match and confirm on both devices.
+4. Wait for **Camera connected**. Select **Disconnect** to close the link. To connect again, scan for the camera. If it does not appear, reopen pairing mode on the camera.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+If system pairing fails after the camera or phone has forgotten a previous bond, remove the stale pairing entry on both devices and repeat the steps.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Protocol references
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [Supplied decompiled Android reference](https://github.com/vinayakUs/decompiled/tree/657040c98d58d3bb4107cb2158cf3d59426aa3ca/sources/com/example/fujirecipe)
+- [furble protocol documentation](https://github.com/gkoh/furble/wiki/Protocol-Documentation)
+- [Fujifilm camera pairing instructions](https://digitalcamera-support-en.fujifilm.com/digitalcameraengpcdetail?aid=000008450)
